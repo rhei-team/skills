@@ -9,10 +9,10 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 
 ## 1. When to Use vs. Skip
 
-- **Use `rhei_orient(goal)` first** for unfamiliar areas, cross-file tracing, or multi-file bugs. One call packs bounded `BODY [i] L<start>-<end>` slices, callers, flow spines, reuse hints, playbooks, cautions, and layer rules. When you know a symbol name, pair `rhei_orient(goal)` with `rhei_search(query, mode="symbols")` in parallel.
-- **Slice-Trust:** For lines already shown in `BODY [i] L<start>-<end>`, re-read only if elided (`// …`) or before editing; otherwise go straight to `rhei_impact`, `rhei_expand`, or bounded reads outside that range.
+- **Use `rhei_orient(goal)` first** for unfamiliar areas, cross-file tracing, or multi-file bugs. One call packs `BODY [i] L<start>-<end>` slices, `FAMILY` sibling files, `VERIFY` test command, `IMPACT` callers/tests, and verified `CAUTION` / `DREAM` patterns from prior tasks. **Apply surfaced patterns, playbooks, and slices directly without re-exploring.**
+- **Slice-Trust:** For lines already shown in `BODY [i] L<start>-<end>`, re-read only if elided (`// …`) or before editing; otherwise go straight to edits, `rhei_impact`, `rhei_expand`, or bounded reads outside that range.
 - **Skip `rhei_orient`** when the exact file is named, on tiny 1-file edits, or on general chat. Keep `Grep` for exact literal strings, error codes, or regexes.
-- **Always pass a concrete `goal`** (never `{}`). Sub-agents: pass `onboard=true`. If MCP is unavailable, run `"$HOME/.local/bin/rhei" --repo <path> --format agent onboard|orient|impact|gate`.
+- **Always pass a concrete `goal`** (or `goals=[...]` to batch 2–4 sub-goals in one call; never `{}`). Sub-agents: pass `onboard=true`. If MCP is unavailable, run `"$HOME/.local/bin/rhei" --repo <path> --format agent onboard|orient|impact|gate`.
 
 ## 2. Tool Map (Pick the Narrowest Call)
 
@@ -30,8 +30,8 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 ## 3. Core Workflows
 
 - **Before changing shared APIs:** Run `rhei_impact(targets, depth=2)` (and `imagine_op="mutate_signature"|"mutate_semantics"|"rename_or_move"|"delete_symbol"` for a zero-disk shock check).
-- **Memory & drift:** Recall with `rhei_memory_recall(target="path#symbol")` (never `path=`). Record durable traps with `rhei_record(action="memory_add", kind="caution"|"decision"|"idea", anchor="path#symbol", body="...")`. Verify drifted anchors with `rhei mem check` before running `rhei mem reanchor`.
-- **Raw session trail (`!drifted` summaries are pointers — verify live code or raw session events):** Search raw events with `rhei_review(view="trail_search", query="a OR b", ...)` (`after_seq` requires `episode`, strict `>`), then read verbatim events via `rhei_review(view="trail_slice", episode="...", from_seq=..., to_seq=...)`.
-- **Dream & Truth Gate:** Check `rhei_review(view="morning")` for drift-verified action cards, `rhei_review(view="health", sweep=...)` for sweeps, and `rhei_review(view="gate_check")` or `rhei_review(view="finish", verify_cmd=["..."])` before merge.
+- **Prior-task patterns & memory:** Apply `CAUTION`, `DREAM [playbook]`, and `PreToolUse` whispers directly — Dream distills validated episodes, fail-to-fix traps, and playbooks automatically at zero extra turns. Skip `rhei_record` on routine tasks (use `rhei_memory_recall` or `rhei_record(action="memory_add", ...)` only when explicitly needed).
+- **Raw session trail (`!drifted` summaries are pointers — verify live code or raw events):** Search with `rhei_review(view="trail_search", query="a OR b", ...)`, then read verbatim via `rhei_review(view="trail_slice", episode="...", from_seq=..., to_seq=...)`.
+- **Dream & Truth Gate:** Check `rhei_review(view="morning")` for action cards, `rhei_review(view="health", sweep=...)` for sweeps, and `rhei_review(view="gate_check")` or `rhei_review(view="finish", verify_cmd=["..."])` before merge.
 
 First-time install or harness wiring: run `rhei setup --non-interactive` (or install via `brew install rhei-team/tap/rhei` / `curl -fsSL https://rhei.team/install.sh | sh`).
