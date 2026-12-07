@@ -19,6 +19,7 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 | Need | MCP Tool / CLI |
 | --- | --- |
 | Map files, AST slices, cautions & layer rules | `rhei_orient(goal)` |
+| Pack budgeted full/slice/outline bundle (XML, Markdown, RPCE) | `rhei_orient(goal, pack_budget=32000, pack_export="rpce"\|"xml")` or `rhei pack` |
 | Walk connected AST/call neighborhood | `rhei_expand(seeds)` |
 | Blast radius, callers, covering tests & pre-edit shock check | `rhei_impact(targets, depth=2[, imagine_op=...])` |
 | Direct graph queries (`callers\|callees\|symbols\|map\|services`) | `rhei_graph(op, target)` |
