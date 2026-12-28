@@ -1,6 +1,6 @@
 ---
 name: rhei
-description: Local AST + call graph, caller blast radius, 40-day pitfall cautions, pre-merge truth gates, and `rhei_swarm` sub-agent/swarm orchestration. Activate when exploring unfamiliar code, tracing cross-file logic, refactoring shared APIs, spawning sub-agents or swarms, recalling/recording pitfalls, running pre-merge checks, building live Rhei apps, or checking and showing UI changes; skip when the user already named the exact file to read/edit, on tiny 1-file mechanical tasks, or on general/planning chat.
+description: Pages, boards and slides the person reads in Rhei, plus local AST + call graph, caller blast radius, 40-day pitfall cautions, pre-merge truth gates, and `rhei_swarm` sub-agent/swarm orchestration. Activate when asked to make or change a page, guide, course, plan, report, doc, board, diagram or presentation (instead of writing an .html or .md file), and when exploring unfamiliar code, tracing cross-file logic, refactoring shared APIs, spawning sub-agents or swarms, recalling/recording pitfalls, running pre-merge checks, building live Rhei apps, or checking and showing UI changes; skip when the user already named the exact file to read/edit, on tiny 1-file mechanical tasks, or on general chat.
 ---
 
 # Rhei — Local Codebase Intelligence
@@ -27,6 +27,7 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 | Recall anchored cautions, decisions & invariants | `rhei_memory_recall(target="path#sym" \| query="...")` |
 | Record caution, decision, idea, or verdict | `rhei_record(action="memory_add", kind="caution"\|"decision"\|"idea", ...)` |
 | Orchestrate subagents & multi-agent swarms | `rhei_swarm(action="models"\|"propose"\|"deploy"\|"spawn"\|"status"\|"board"\|"post"\|"message"\|"steer"\|"model"\|"pause"\|"resume"\|"stop"\|"kill"\|"set_role"\|"fanout")` or `rhei swarm` |
+| Make, read & change pages with tabs, boards and slides (below) | `rhei_canvas(action="create"\|"read"\|"patch"\|"outline"\|"tab_create"\|"deck_create"\|...)` |
 | Build, fill, open & debug saved live apps (Section 4) | `rhei_app(action="new"\|"write"\|"edit"\|"patch"\|"state"\|"errors"\|"open"\|"list")` or `rhei app` |
 | See and drive a Rhei window (Section 5) | `rhei drive` (CLI only) |
 | Attach screenshots or clips as proof | `rhei_progress(media=[...])` or `rhei show` |
@@ -45,6 +46,15 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 - **Dream, Ownership & Truth Gate:** Check `rhei_review(view="morning")` for action cards, `rhei_review(view="health", sweep="ownership")` to spot split API/storage/UI owners before duplicating stores or primitives, and `rhei_review(view="gate_check")` or `rhei_review(view="finish", verify_cmd=["..."])` before merge.
 - **Open the Rhei app:** Run `rhei open` (launches Desktop Beta when installed, or opens the local web app; pass `--browser` or `--desktop` to choose explicitly).
 - **Mercury** is the assistant built into the Mac app. The person opens it with ⌥Space, and it works in Rhei and other Mac apps, showing its steps and asking before sensitive ones. It is a preview, off by default in release builds and not on the phone. It has no `rhei` command or MCP tool, so never offer to start or control it.
+
+## Pages, Boards & Slides
+
+The person reads these in Rhei, on the Mac and on the phone, and comments on them there. So when they ask for a page, guide, course, plan, report, board or presentation, make it with `rhei_canvas`. Write an `.html`, `.md` or `.pptx` file only when they ask for a file.
+
+- **How to write one:** call `rhei_canvas(action="create")` without `markdown` first. The answer shows one page that uses everything: tabs and tabs in tabs, badges for how far something is, days, tables, diagrams, charts, and small apps a person can play with.
+- **One call makes the whole page.** Afterwards `action="outline"` shows what is there, so check it once against what was asked.
+- **Change only what was asked:** `read` it, then `patch` the lines or `tab_update` the tab. The rest, and what the person wrote, stays as it is.
+- **Comments** (`comment_list`, `comment_reply`): answer where they were asked, short.
 
 ## 4. Diagrams & Live Apps Inside a Chat Reply
 
