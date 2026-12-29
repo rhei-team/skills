@@ -29,7 +29,7 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 | Orchestrate subagents & multi-agent swarms | `rhei_swarm(action="models"\|"propose"\|"deploy"\|"spawn"\|"status"\|"board"\|"post"\|"message"\|"steer"\|"model"\|"pause"\|"resume"\|"stop"\|"kill"\|"set_role"\|"fanout")` or `rhei swarm` |
 | Make, read & change pages with tabs, boards and slides (below) | `rhei_canvas(action="create"\|"read"\|"patch"\|"outline"\|"tab_create"\|"deck_create"\|...)` |
 | Build, fill, open & debug saved live apps (Section 4) | `rhei_app(action="new"\|"write"\|"edit"\|"patch"\|"state"\|"errors"\|"open"\|"list")` or `rhei app` |
-| See and drive a Rhei window (Section 5) | `rhei drive` (CLI only) |
+| See and drive the Rhei app after you changed its code (Section 5) | `rhei drive` (CLI only) |
 | Attach screenshots or clips as proof | `rhei_progress(media=[...])` or `rhei show` |
 | Wait for a free build slot | `rhei builds wait` (CLI only) |
 | Status, morning cards, session trail, health, gates, finish | `rhei_review(view=...)` |
@@ -42,9 +42,9 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 - **Prior-task patterns & memory (always close the loop):** Apply `CAUTION`, `DREAM [playbook]`, and `PreToolUse` whispers directly — Dream distills validated episodes, fail-to-fix traps, and playbooks automatically at zero extra turns. Recall file-specific traps via `rhei_memory_recall` before risky edits. Whenever you fix a **stale-state, cross-file sync, parity, or race bug** — especially on a file with no caution yet — **always** save 1 crisp anchored `caution` or `invariant` via `rhei_record(action="memory_add", ...)` naming the required sibling files/stores before finishing so future agents get it automatically in `PreToolUse` and `orient`; skip it on routine mechanical edits, and never store secrets or code dumps.
 - **Raw session trail (`!drifted` summaries are pointers — verify live code or raw events):** Search with `rhei_review(view="trail_search", query="a OR b", ...)`, then read verbatim via `rhei_review(view="trail_slice", episode="...", from_seq=..., to_seq=...)`.
 - **Multi-agent orchestration (`rhei_swarm`):** Delegate when pieces are independent and large enough to outweigh the briefing; do small or tightly coupled work yourself. When you do delegate, use `rhei_swarm` rather than your harness's built-in subagents, which Rhei cannot see, steer, or stop. It covers parallel workers, staged pipelines (`parallel`, `pipeline`, `stage_review`, `lane_review`, `lead_build_tests`, `build_review`, `design_jam`), and lightweight `kind="subagent"` helpers. Check `rhei_swarm(action="models")` for live discovered models and the user's Role Lineup Deck, use `propose` (editable Teams Card) or `spawn`, coordinate via `board`/`post`/`message`/`steer`, and switch models mid-run with `action="model"`.
-- **Show your work:** At visual, flow, 3D, or training milestones, attach proof with a plain one-sentence caption (Section 5).
+- **Show your work:** At visual, flow, 3D, or training milestones, attach proof with a plain one-sentence caption (Section 5). Pages, boards and slides need none.
 - **Dream, Ownership & Truth Gate:** Check `rhei_review(view="morning")` for action cards, `rhei_review(view="health", sweep="ownership")` to spot split API/storage/UI owners before duplicating stores or primitives, and `rhei_review(view="gate_check")` or `rhei_review(view="finish", verify_cmd=["..."])` before merge.
-- **Open the Rhei app:** Run `rhei open` (launches Desktop Beta when installed, or opens the local web app; pass `--browser` or `--desktop` to choose explicitly).
+- **Open the Rhei app** when the person asks for it: `rhei open` (launches Desktop Beta when installed, or opens the local web app; pass `--browser` or `--desktop` to choose explicitly).
 - **Mercury** is the assistant built into the Mac app. The person opens it with ⌥Space, and it works in Rhei and other Mac apps, showing its steps and asking before sensitive ones. It is a preview, off by default in release builds and not on the phone. It has no `rhei` command or MCP tool, so never offer to start or control it.
 
 ## Pages, Boards & Slides
@@ -52,7 +52,10 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 The person reads these in Rhei, on the Mac and on the phone, and comments on them there. So when they ask for a page, guide, course, plan, report, board or presentation, make it with `rhei_canvas`. Write an `.html`, `.md` or `.pptx` file only when they ask for a file.
 
 - **How to write one:** call `rhei_canvas(action="create")` without `markdown` first. The answer shows one page that uses everything: tabs and tabs in tabs, badges for how far something is, days, tables, diagrams, charts, and small apps a person can play with.
-- **One call makes the whole page.** Afterwards `action="outline"` shows what is there, so check it once against what was asked.
+- **A short page is one call. Several sections: write the outline first** (`create` with one line per section in brackets, `[Title: what it will say]`, in a page with tabs below its `# Name`), then fill one to three parts per call. The person watches it grow.
+- **The answer is the check.** It names every tab, table, diagram, chart and small app that is on the page, and what can't be shown, with its line. Rhei fits them to the window and the phone. Fix what it names, then stop and tell the person in a sentence or two: they have it open already.
+- **No reading back, no second round.** When the answer says nothing is left to come, the page is done. `outline` and `read` are for later, when somebody else changed it. To try something, use the page you are writing, and leave no test pages behind.
+- **It is not a web page.** Never open a page, board or presentation in a browser, take screenshots of it, call Rhei's local address or read `~/.rhei/canvas.token`.
 - **Change only what was asked:** `read` it, then `patch` the lines or `tab_update` the tab. The rest, and what the person wrote, stays as it is.
 - **Comments** (`comment_list`, `comment_reply`): answer where they were asked, short.
 
@@ -78,21 +81,46 @@ Rhei's desktop chat renders **`mermaid`** blocks as native interactive diagrams 
 
 ### Apps That Stay (`rhei_app` / `rhei app`)
 
-A `rhei-app` block lives in one reply. When the person will reopen the app, or it needs several views, save it yourself and never ask where to put the file:
+A `rhei-app` block lives in one reply. When the person will reopen the app, or it needs 3D, motion or its own logic, make it with `rhei_app`. One call creates it, opens it beside the chat and gives you the block that shows it anywhere:
+
+`rhei_app action=new slug=orbit title="Orbit" content=<index.js>` (CLI: `rhei app new orbit --title "Orbit" --content-file orbit.js`)
+
+```js
+const ui = require("@rune/ui");
+let s = { size: 1 };
+module.exports = {
+  render: (view) => ui.col({ w: "full", gap: 12 }, [
+    ui.scene3d({ key: "scene", h: 260, spin: 20, objects: [
+      { shape: "box", size: s.size, color: "accent" },
+      { shape: "torus", size: 2.4, turn: [70, 0, 0], color: "muted" }] }),
+    ui.box({ key: "grow", px: 12, py: 6, radius: 8, fill: "accent", onPress: () => { s.size += 0.2; } },
+      [ui.text("Grow", { color: "on-accent" })]),
+  ]),
+  saveHotState: () => s,
+  loadHotState: (saved) => { if (saved) s = { ...s, ...saved }; },
+};
+```
 
 | Kind | Best for | Saved in |
 | --- | --- | --- |
-| JSON (default) | One page of the controls above | `.rhei/transmute/<slug>/artifact.json` in the repo |
-| JS (`tier="js"`) | Several views or custom logic | `~/.rhei/plugins/<slug>/` (`plugin.toml` + `index.js`) |
+| JS (`content` is JavaScript, or `tier="3d"`) | 3D, motion, games, several views, custom logic | `.rhei/transmute/<slug>/index.js` in the repo |
+| JSON (`content` is JSON, or nothing) | One page of the controls above | `.rhei/transmute/<slug>/artifact.json` |
+| HTML (`content` is HTML) | Only when it must be a web page. It opens in the browser, sandboxed: no network, no storage | `.rhei/transmute/<slug>/index.html` |
 
-1. **Create:** `rhei app new <slug> --title "..."` (add `--tier js` for JS, here and in every later call on that app).
-2. **Fill:** `rhei app write <slug> --content-file <path>` replaces the file; `rhei app edit <slug> --target "old" --replacement "new"` changes the first match. An open app picks up each save in under 50 ms.
-3. **Show and check:** `rhei app open <slug>` shows it in the desktop side panel, then `rhei app errors` lists what broke. Fix that before you call it done.
-4. **Reuse:** `rhei app list` finds saved apps; `rhei app state <slug> [--patch '{"key":1}']` reads or updates shared data.
+- **Drawing (JS):** `ui.row`, `ui.col`, `ui.box`, `ui.text` with `gap`, `pad`, `fill`, `radius`, `border`, `size`, `weight`, `color`, `onPress`, `onDrag`. Colours: `text`, `muted`, `accent`, `on-accent`, `card`, `border`, or `#hex`. No files, no network.
+- **3D:** `ui.scene3d({ key, h, camera: { yaw, pitch, distance }, light: { from, ambient }, spin, objects })`. Shapes: `box`, `sphere`, `cylinder`, `cone`, `torus`, `plane`, `mesh` (`points`, `faces`), each with `at`, `size`, `turn`, `spin`, `color`, `opacity`. For `.glb` files in the repo or `.rhei/artifacts/`, use `ui.model3d({ src: "assets/model.glb", key, h, yaw, pitch, distance, spin, orbit })`. People drag to look around.
+- **State:** what `saveHotState` returns survives every edit and restart. A broken edit never replaces the running app.
+- **Show it anywhere:** put `{"app":"orbit"}` in a `rhei-app` block on a page or in a reply, `app={"app":"orbit"}` on a board card, or in a slide's `<script type="application/rhei-app">`. A small script can also stand in the block itself, with `// title: Orbit` as its first line.
+
+1. **Change:** `rhei app edit <slug> --target "old" --replacement "new"` changes the first match; `rhei app write <slug> --content-file <path>` replaces the file. An open app shows each save in under 50 ms.
+2. **Check:** `rhei app errors` lists what broke. Fix that before you call it done.
+3. **Reuse:** `rhei app list` finds saved apps, `rhei app open <slug>` shows one, `rhei app state <slug> [--patch '{"key":1}']` reads or sets what it holds.
 
 To let people watch a JSON app fill in, pass `items=["..."]` with `new`, then fill each part with `action="patch"` and `ops`; the reply to `new` shows the format.
 
 ## 5. Check and Show UI Work (Screenshots, Motion, Video)
+
+This is for an app whose code you changed. It is not for pages, boards and slides made with `rhei_canvas`: the answer of the tool is their check, and the person already has them open.
 
 **Drive Rhei's own Mac window with `rhei drive`:**
 
