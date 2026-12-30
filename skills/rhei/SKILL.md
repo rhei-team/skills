@@ -28,7 +28,7 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 | Record caution, decision, idea, or verdict | `rhei_record(action="memory_add", kind="caution"\|"decision"\|"idea", ...)` |
 | Orchestrate subagents & multi-agent swarms | `rhei_swarm(action="models"\|"propose"\|"deploy"\|"spawn"\|"status"\|"board"\|"post"\|"message"\|"steer"\|"model"\|"pause"\|"resume"\|"stop"\|"kill"\|"set_role"\|"fanout")` or `rhei swarm` |
 | Make, read & change pages with tabs, boards and slides (below) | `rhei_canvas(action="create"\|"read"\|"patch"\|"outline"\|"tab_create"\|"deck_create"\|...)` |
-| Build, fill, open & debug saved live apps (Section 4) | `rhei_app(action="new"\|"write"\|"edit"\|"patch"\|"state"\|"errors"\|"open"\|"list")` or `rhei app` |
+| Build, fill, open & debug saved live apps (Section 4) | `rhei_app(action="new"\|"write"\|"edit"\|"preview"\|"patch"\|"state"\|"errors"\|"open"\|"list")` or `rhei app` |
 | See and drive the Rhei app after you changed its code (Section 5) | `rhei drive` (CLI only) |
 | Attach screenshots or clips as proof | `rhei_progress(media=[...])` or `rhei show` |
 | Wait for a free build slot | `rhei builds wait` (CLI only) |
@@ -51,9 +51,10 @@ Rhei maintains a local code graph, code-anchored repo memory, raw session trails
 
 The person reads these in Rhei, on the Mac and on the phone, and comments on them there. So when they ask for a page, guide, course, plan, report, board or presentation, make it with `rhei_canvas`. Write an `.html`, `.md` or `.pptx` file only when they ask for a file.
 
-- **How to write one:** call `rhei_canvas(action="create")` without `markdown` first. The answer shows one page that uses everything: tabs and tabs in tabs, badges for how far something is, days, tables, diagrams, charts, and small apps a person can play with.
+- **How to write one:** call `rhei_canvas(action="create")` without `markdown` first. The answer shows one page that uses everything: tabs and tabs in tabs, badges for how far something is, days, tables, drawings, diagrams, charts, and small apps a person can play with.
+- **How something works: draw it.** Three levels, take the lowest that explains it. *Still*: a `drawing` fence with one `<svg viewBox>`. *Steps*: `step 1: …` lines above it and `data-step="1"` on what comes with each, the usual form on a page to learn from, with a `check` below it. *Play*: a live app with `ui.svg` when changing a value teaches more than looking.
 - **A short page is one call. Several sections: write the outline first** (`create` with one line per section in brackets, `[Title: what it will say]`, in a page with tabs below its `# Name`), then fill one to three parts per call. The person watches it grow.
-- **The answer is the check.** It names every tab, table, diagram, chart and small app that is on the page, and what can't be shown, with its line. Rhei fits them to the window and the phone. Fix what it names, then stop and tell the person in a sentence or two: they have it open already.
+- **The answer is the check.** It names every tab, table, drawing, diagram, chart and small app that is on the page, and what can't be shown, with its line. Rhei fits them to the window and the phone. Fix what it names, then stop and tell the person in a sentence or two: they have it open already.
 - **No reading back, no second round.** When the answer says nothing is left to come, the page is done. `outline` and `read` are for later, when somebody else changed it. To try something, use the page you are writing, and leave no test pages behind.
 - **It is not a web page.** Never open a page, board or presentation in a browser, take screenshots of it, call Rhei's local address or read `~/.rhei/canvas.token`.
 - **Change only what was asked:** `read` it, then `patch` the lines or `tab_update` the tab. The rest, and what the person wrote, stays as it is.
@@ -64,6 +65,16 @@ The person reads these in Rhei, on the Mac and on the phone, and comments on the
 Rhei's desktop chat renders **`mermaid`** blocks as native interactive diagrams (editable flowcharts, sequences, states, mind maps) and **`rhei-app`** blocks as live interactive apps (Transmute). **Never draw box-art ASCII diagrams (`+---+`, `┌─┐`, ```` ```text ```` mockups) in Rhei chat:**
 
 - **Flows, architecture, states, sequences, mind maps:** emit a `mermaid` block (`flowchart LR/TD`, `sequenceDiagram`, `stateDiagram-v2`, `mindmap`).
+- **How something works, looks or moves:** emit a `drawing` block. The person walks through its steps, points at a named part and comments on it, on a page, on a board and here:
+
+```drawing
+title: One step downhill
+step 1: The slope says where down is.
+step 2: The step goes that way.
+<svg viewBox="0 0 560 170"><path data-part="hill" d="M20 20Q280 280 540 20" fill="none" stroke="ink"/><g data-step="1"><path data-part="slope" d="M100 60L150 100" stroke="accent"/><text x="160" y="76">slope</text></g><circle data-part="next" data-step="2" cx="190" cy="122" r="8" fill="accent"/></svg>
+```
+
+  Colours by name, so it fits light and dark: `ink`, `muted`, `border`, `accent`, `accent-soft`, `card`, `bg`, `on-accent`, `ok`, `warn`, `danger`. No scripts, no pictures from the web, no fonts. Letters 13 or larger. On a page the answer says which words overlap or stick out, and where a small picture of it lies.
 - **Interactive UI concepts, comparisons, calculators, or choices** (use only when touching a control or choice helps; otherwise write prose): emit a `rhei-app` JSON block (one control per line):
 
 ```rhei-app
@@ -109,11 +120,12 @@ module.exports = {
 
 - **Drawing (JS):** `ui.row`, `ui.col`, `ui.box`, `ui.text` with `gap`, `pad`, `fill`, `radius`, `border`, `size`, `weight`, `color`, `onPress`, `onDrag`. Colours: `text`, `muted`, `accent`, `on-accent`, `card`, `border`, or `#hex`. No files, no network.
 - **3D:** `ui.scene3d({ key, h, camera: { yaw, pitch, distance }, light: { from, ambient }, spin, objects })`. Shapes: `box`, `sphere`, `cylinder`, `cone`, `torus`, `plane`, `mesh` (`points`, `faces`), each with `at`, `size`, `turn`, `spin`, `color`, `opacity`. For `.glb` files in the repo or `.rhei/artifacts/`, use `ui.model3d({ src: "assets/model.glb", key, h, yaw, pitch, distance, spin, orbit })`. People drag to look around.
+- **2D and simulations:** `ui.svg({ w: view.width, markup: `<svg viewBox="0 0 560 300">…</svg>`, onPartPress: (part) => … })`, or `paths`, `shapes` and `texts` as lists. The same colours, `data-part` names and rules as in a `drawing`. `view.width` is how wide the place is, from a phone to a full page. `ui.slider({ key, label, value, min, max, step, onChange })` for the value they change. `starter="play"` gives a whole one: a car on a hill with a learning rate.
 - **State:** what `saveHotState` returns survives every edit and restart. A broken edit never replaces the running app.
 - **Show it anywhere:** put `{"app":"orbit"}` in a `rhei-app` block on a page or in a reply, `app={"app":"orbit"}` on a board card, or in a slide's `<script type="application/rhei-app">`. A small script can also stand in the block itself, with `// title: Orbit` as its first line.
 
 1. **Change:** `rhei app edit <slug> --target "old" --replacement "new"` changes the first match; `rhei app write <slug> --content-file <path>` replaces the file. An open app shows each save in under 50 ms.
-2. **Check:** `rhei app errors` lists what broke. Fix that before you call it done.
+2. **Check:** the answer to new, write and edit says what overlaps, runs out of its place or does not run, and `rhei app preview <slug>` draws it again as a small picture, on a page and on a phone, without a browser. `rhei app errors` lists what broke while people used it. Fix that before you call it done.
 3. **Reuse:** `rhei app list` finds saved apps, `rhei app open <slug>` shows one, `rhei app state <slug> [--patch '{"key":1}']` reads or sets what it holds.
 
 To let people watch a JSON app fill in, pass `items=["..."]` with `new`, then fill each part with `action="patch"` and `ops`; the reply to `new` shows the format.
